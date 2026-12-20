@@ -1,3 +1,4 @@
+import { parseMarkdown } from "@tanstack/markdown";
 import type { ReactElement } from "react";
 import { MarkFile } from "@/mark/file";
 import { GitContentEntry } from "@/git/content";
@@ -18,6 +19,9 @@ function Row(props: { entry: GitContentEntry }): ReactElement {
 export function BlogDir(props: { dir: BlogTreeDir }): ReactElement {
   const { dir } = props;
   const { readme, entries } = dir;
+
+  if (readme && /^listing: false$/m.test(parseMarkdown(readme).frontmatter ?? ""))
+    return <MarkFile text={readme} />;
 
   return (
     <div>
