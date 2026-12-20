@@ -12,19 +12,19 @@ importers:
         specifier: 3.0.0
         version: 3.0.0
       '@tanstack/markdown':
-        specifier: ^1.2.3
+        specifier: 1.2.3
         version: 1.2.3(react@19.3.1)
       '@vercel/analytics':
-        specifier: ^2.0.1
+        specifier: 2.0.1
         version: 2.0.1(next@16.5.3(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)
       '@vercel/sdk':
-        specifier: ^1.28.79
+        specifier: 1.28.79
         version: 1.28.79
       next:
         specifier: 16.5.3
         version: 16.5.3(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       octokit:
-        specifier: ^5.0.7
+        specifier: 5.0.7
         version: 5.0.7
       react:
         specifier: 19.3.1
@@ -36,26 +36,26 @@ importers:
         specifier: 2.9.1
         version: 2.9.1
       zod:
-        specifier: ^4.6.7
+        specifier: 4.6.7
         version: 4.6.7
     devDependencies:
       '@types/node':
-        specifier: ^26.6.12
+        specifier: 26.6.12
         version: 26.6.12
       '@types/react':
-        specifier: ^19.3.4
+        specifier: 19.3.4
         version: 19.3.4
       '@types/react-dom':
-        specifier: ^19.3.0
+        specifier: 19.3.0
         version: 19.3.0(@types/react@19.3.4)
       oxfmt:
-        specifier: ^0.83.0
+        specifier: 0.83.0
         version: 0.83.0
       oxlint:
-        specifier: ^1.98.0
+        specifier: 1.98.0
         version: 1.98.0
       typescript:
-        specifier: ^7.1.2
+        specifier: 7.1.2
         version: 7.1.2
 
 packages:

@@ -11,23 +11,23 @@
   },
   "dependencies": {
     "@radix-ui/colors": "3.0.0",
-    "@tanstack/markdown": "^1.2.3",
-    "@vercel/analytics": "^2.0.1",
-    "@vercel/sdk": "^1.28.79",
+    "@tanstack/markdown": "1.2.3",
+    "@vercel/analytics": "2.0.1",
+    "@vercel/sdk": "1.28.79",
     "next": "16.5.3",
-    "octokit": "^5.0.7",
+    "octokit": "5.0.7",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "yaml": "2.9.1",
-    "zod": "^4.6.7"
+    "zod": "4.6.7"
   },
   "devDependencies": {
-    "@types/node": "^26.6.12",
-    "@types/react": "^19.3.4",
-    "@types/react-dom": "^19.3.0",
-    "oxfmt": "^0.83.0",
-    "oxlint": "^1.98.0",
-    "typescript": "^7.1.2"
+    "@types/node": "26.6.12",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "oxfmt": "0.83.0",
+    "oxlint": "1.98.0",
+    "typescript": "7.1.2"
   },
   "packageManager": "pnpm@11.9.0"
 }
