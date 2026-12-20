@@ -8,10 +8,10 @@ const transformUrl: UrlTransform = (_url, kind, defaultUrl) =>
   kind === "link" ? dropMarkAutoMD(defaultUrl) : defaultUrl;
 
 export async function MarkFile(props: {
-  content: string | MarkdownDocument;
+  document: MarkdownDocument;
 }): Promise<ReactElement> {
   "use cache: remote";
   cacheLife("days");
 
-  return <>{renderMarkdownReact(props.content, { urlTransform: transformUrl })}</>;
+  return <>{renderMarkdownReact(props.document, { urlTransform: transformUrl })}</>;
 }

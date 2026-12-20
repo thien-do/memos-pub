@@ -23,11 +23,11 @@ export function BlogDir(props: { dir: BlogTreeDir }): ReactElement {
   const mark = readme === null ? null : parseMark(readme);
 
   if (mark?.frontmatter.listing === false)
-    return <MarkFile content={mark.document} />;
+    return <MarkFile document={mark.document} />;
 
   return (
     <div>
-      {mark ? <MarkFile content={mark.document} /> : null}
+      {mark ? <MarkFile document={mark.document} /> : null}
       <ul>
         {entries.map((entry) => (
           <Row key={entry.name} entry={entry} />

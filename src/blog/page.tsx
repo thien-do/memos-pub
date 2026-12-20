@@ -1,4 +1,5 @@
 import { MarkFile } from "@/mark/file";
+import { parseMark } from "@/mark/parse";
 import { notFound, redirect } from "next/navigation";
 import type { ReactElement } from "react";
 import { BlogDir } from "./dir";
@@ -24,7 +25,7 @@ export async function BlogPage(props: {
       // We don't support custom domains pointing to specific files.
       if (form === "root") notFound();
       if (form === "slash") redirect(`../${segment}`);
-      return <MarkFile content={view.text} />;
+      return <MarkFile document={parseMark(view.text).document} />;
     case "dir":
       if (form === "bare") redirect(`./${segment}/`);
       return <BlogDir dir={view} />;
