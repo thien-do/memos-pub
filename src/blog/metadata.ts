@@ -1,9 +1,13 @@
 import type { Metadata } from "next";
 
-export function getBlogMetadata(params: { owner: string }): Metadata {
-  const { owner } = params;
+export function getBlogMetadata(params: {
+  owner: string;
+  path: string[];
+}): Metadata {
+  const { owner, path } = params;
+  const title = path.at(-1) ?? owner;
 
   const icon = `https://avatars.githubusercontent.com/${owner}`;
 
-  return { icons: { icon } };
+  return { title, icons: { icon } };
 }
