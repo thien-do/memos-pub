@@ -1,5 +1,5 @@
-import type { UrlTransform } from "@tanstack/markdown";
-import { Markdown } from "@tanstack/markdown/react";
+import type { MarkdownDocument, UrlTransform } from "@tanstack/markdown";
+import { renderMarkdownReact } from "@tanstack/markdown/react";
 import { cacheLife } from "next/cache";
 import type { ReactElement } from "react";
 import { dropMarkAutoMD } from "./url";
@@ -7,10 +7,11 @@ import { dropMarkAutoMD } from "./url";
 const transformUrl: UrlTransform = (_url, kind, defaultUrl) =>
   kind === "link" ? dropMarkAutoMD(defaultUrl) : defaultUrl;
 
-export async function MarkFile(props: { text: string }): Promise<ReactElement> {
+export async function MarkFile(props: {
+  content: string | MarkdownDocument;
+}): Promise<ReactElement> {
   "use cache: remote";
   cacheLife("days");
-  const { text } = props;
 
-  return <Markdown urlTransform={transformUrl}>{text}</Markdown>;
+  return <>{renderMarkdownReact(props.content, { urlTransform: transformUrl })}</>;
 }

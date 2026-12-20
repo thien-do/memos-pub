@@ -24,7 +24,7 @@ export async function BlogPage(props: {
       // We don't support custom domains pointing to specific files.
       if (form === "root") notFound();
       if (form === "slash") redirect(`../${segment}`);
-      return <MarkFile text={view.text} />;
+      return <MarkFile content={view.text} />;
     case "dir":
       if (form === "bare") redirect(`./${segment}/`);
       return <BlogDir dir={view} />;
