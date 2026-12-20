@@ -41,11 +41,21 @@ export async function getBlogTree(params: {
   if (exact !== null) {
     if (exact.kind === "file")
       return getIsBlogPathMarkdown(last ?? "") ? exact : null;
-    const entries = exact.entries.filter((entry) => {
-      return entry.type === "dir"
-        ? getIsBlogPathAllowed(entry.name)
-        : entry.type === "file" && getIsBlogPathMarkdown(entry.name);
-    });
+    const names = new Set(exact.entries.map((entry) => entry.name));
+    const entries = exact.entries
+      .filter((entry) => {
+        return entry.type === "dir"
+          ? getIsBlogPathAllowed(entry.name)
+          : entry.type === "file" && getIsBlogPathMarkdown(entry.name);
+      })
+      .map((entry) => {
+        if (entry.type !== "file" || !entry.name.endsWith(".md")) return entry;
+        const name = entry.name.slice(0, -3);
+        // An exact sibling wins over the automatic .md lookup.
+        if (!name || names.has(name) || !getIsBlogPathAllowed(name))
+          return entry;
+        return { ...entry, name };
+      });
 
     return {
       kind: "dir",
