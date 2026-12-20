@@ -13,7 +13,7 @@ export async function BlogPage(props: {
 }): Promise<ReactElement> {
   const { owner, path, form } = props;
 
-  const view = await getBlogView(owner, ...path);
+  const view = await getBlogView({ owner, path });
   if (view === null) notFound();
 
   // Relative links require a trailing slash for directories and none for files.

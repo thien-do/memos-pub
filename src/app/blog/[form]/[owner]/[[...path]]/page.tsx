@@ -14,7 +14,6 @@ export function generateStaticParams() {
 
 export async function generateMetadata(props: Props): Promise<Metadata> {
   const { owner, path = [] } = await props.params;
-  if (owner === "__placeholder__") return {};
 
   return getBlogMetadata({ owner, path });
 }

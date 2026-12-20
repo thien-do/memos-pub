@@ -1,21 +1,13 @@
 import type { Metadata } from "next";
-import { getMarkFile } from "@/mark/file";
-import { getBlogView } from "./view";
 
-export async function getBlogMetadata(params: {
+export function getBlogMetadata(params: {
   owner: string;
   path: string[];
-}): Promise<Metadata> {
+}): Metadata {
   const { owner, path } = params;
-  const icon = `https://avatars.githubusercontent.com/${owner}`;
-  const view = await getBlogView(owner, ...path);
-  if (!view) return { icons: { icon } };
+  const title = path.at(-1)?.replace(/\.md$/i, "") || owner;
 
-  const segment = path.at(-1);
-  const fallback =
-    view.kind === "file" ? segment?.replace(/\.md$/i, "") : segment;
-  const text =
-    view.kind === "file" ? view.text : view.kind === "dir" ? view.readme : null;
-  const title = text ? (await getMarkFile(text)).title : undefined;
-  return { title: title || fallback || owner, icons: { icon } };
+  const icon = `https://avatars.githubusercontent.com/${owner}`;
+
+  return { title, icons: { icon } };
 }
