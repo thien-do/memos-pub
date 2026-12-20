@@ -49,8 +49,8 @@ export async function getBlogTree(params: {
           : entry.type === "file" && getIsBlogPathMarkdown(entry.name);
       })
       .map((entry) => {
-        if (entry.type !== "file" || !entry.name.endsWith(".md")) return entry;
-        const name = entry.name.slice(0, -3);
+        if (entry.type !== "file") return entry;
+        const name = entry.name.replace(/\.md$/, "");
         // An exact sibling wins over the automatic .md lookup.
         if (!name || names.has(name) || !getIsBlogPathAllowed(name))
           return entry;
