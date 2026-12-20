@@ -42,7 +42,7 @@ export async function getBlogTree(params: {
     if (exact.kind === "file")
       return getIsBlogPathMarkdown(last ?? "") ? exact : null;
     const entries = exact.entries.filter((entry) => {
-      if (entry.name === "README.md" && autoReadme?.kind === "file") return false;
+      if (entry.name === "README.md") return false;
       return entry.type === "dir"
         ? getIsBlogPathAllowed(entry.name)
         : entry.type === "file" && getIsBlogPathMarkdown(entry.name);
