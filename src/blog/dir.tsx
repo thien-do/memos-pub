@@ -1,12 +1,8 @@
-import { parseMarkdown } from "@tanstack/markdown";
-import { parse } from "yaml";
-import { z } from "zod";
+import { parseMark } from "@/mark/parse";
 import type { ReactElement } from "react";
 import { MarkFile } from "@/mark/file";
 import { GitContentEntry } from "@/git/content";
 import { BlogTreeDir } from "./tree";
-
-const Frontmatter = z.object({ listing: z.boolean().optional() });
 
 function Row(props: { entry: GitContentEntry }): ReactElement {
   const { entry } = props;
@@ -24,16 +20,14 @@ export function BlogDir(props: { dir: BlogTreeDir }): ReactElement {
   const { dir } = props;
   const { readme, entries } = dir;
 
-  const document = readme === null ? null : parseMarkdown(readme);
-  const listing = document?.frontmatter
-    ? Frontmatter.parse(parse(document.frontmatter) ?? {}).listing
-    : undefined;
+  const mark = readme === null ? null : parseMark(readme);
 
-  if (document && listing === false) return <MarkFile content={document} />;
+  if (mark?.frontmatter.listing === false)
+    return <MarkFile content={mark.document} />;
 
   return (
     <div>
-      {document ? <MarkFile content={document} /> : null}
+      {mark ? <MarkFile content={mark.document} /> : null}
       <ul>
         {entries.map((entry) => (
           <Row key={entry.name} entry={entry} />
