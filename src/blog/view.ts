@@ -1,3 +1,4 @@
+import { cache } from "react";
 import { getGitContent } from "@/git/content";
 import type { GitRepo } from "@/git/repos";
 import { getGitRepos } from "@/git/repos";
@@ -12,12 +13,10 @@ interface Owner {
 
 export type BlogView = BlogTree | Owner;
 
-export async function getBlogView(params: {
-  owner: string;
-  path: string[];
-}): Promise<BlogView | null> {
-  const { owner, path } = params;
-
+export const getBlogView = cache(async function getBlogView(
+  owner: string,
+  ...path: string[]
+): Promise<BlogView | null> {
   // Dot segments could escape the repo in the API URL.
   if (path.some((s) => s === "." || s === "..")) return null;
   if (!getIsBlogPathAllowed(path.join("/"))) return null;
@@ -53,4 +52,4 @@ export async function getBlogView(params: {
   }
 
   return null;
-}
+});

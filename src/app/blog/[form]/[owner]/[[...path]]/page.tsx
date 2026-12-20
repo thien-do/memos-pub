@@ -13,9 +13,10 @@ export function generateStaticParams() {
 }
 
 export async function generateMetadata(props: Props): Promise<Metadata> {
-  const { owner } = await props.params;
+  const { owner, path = [] } = await props.params;
+  if (owner === "__placeholder__") return {};
 
-  return getBlogMetadata({ owner });
+  return getBlogMetadata({ owner, path });
 }
 
 export default async function Page(props: Props): Promise<ReactElement> {
