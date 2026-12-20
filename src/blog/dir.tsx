@@ -6,7 +6,7 @@ import { BlogTreeDir } from "./tree";
 function Row(props: { entry: GitContentEntry }): ReactElement {
   const { entry } = props;
 
-  const name = entry.type === "dir" ? `${entry.name}/` : entry.name;
+  const name = entry.type === "dir" ? `${entry.name}/` : entry.name.replace(/\.md$/, "");
 
   return (
     <li>
