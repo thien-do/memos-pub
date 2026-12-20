@@ -1,3 +1,4 @@
+import { parseMark } from "@/mark/parse";
 import type { ReactElement } from "react";
 import { MarkFile } from "@/mark/file";
 import { GitContentEntry } from "@/git/content";
@@ -19,9 +20,14 @@ export function BlogDir(props: { dir: BlogTreeDir }): ReactElement {
   const { dir } = props;
   const { readme, entries } = dir;
 
+  const mark = readme === null ? null : parseMark(readme);
+
+  if (mark?.frontmatter.listing === false)
+    return <MarkFile document={mark.document} />;
+
   return (
     <div>
-      {readme !== null ? <MarkFile text={readme} /> : null}
+      {mark ? <MarkFile document={mark.document} /> : null}
       <ul>
         {entries.map((entry) => (
           <Row key={entry.name} entry={entry} />
