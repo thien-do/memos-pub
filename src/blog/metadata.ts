@@ -5,7 +5,7 @@ export function getBlogMetadata(params: {
   path: string[];
 }): Metadata {
   const { owner, path } = params;
-  const title = path.at(-1)?.replace(/\.md$/i, "") || owner;
+  const title = path.at(-1) ?? owner;
 
   const icon = `https://avatars.githubusercontent.com/${owner}`;
 
