@@ -26,8 +26,10 @@ body {
     line-height: 24px;
 }
 
-:not([hidden], script, template, style) + :is(h1, h2, h3, h4, h5, h6, p, ul, ol, li, blockquote, pre, table, hr) {
-    margin-top: 16px;
+article {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
 }
 
 a {
