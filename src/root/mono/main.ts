@@ -5,7 +5,7 @@ export const rootMono = localFont({
     { path: "./base.woff2", style: "normal" },
     { path: "./italic.woff2", style: "italic" },
   ],
-  weight: "400 700",
+  weight: "400",
   variable: "--font-mono",
   display: "swap",
 });
