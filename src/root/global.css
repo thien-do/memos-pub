@@ -13,6 +13,12 @@
     box-sizing: border-box;
 }
 
+p, h1, h2, h3, h4, h5, h6,
+ul, ol, li, blockquote, pre, table, hr {
+    margin: 0;
+    padding: 0;
+}
+
 body {
     margin: 0 auto;
     max-width: 60ch;
@@ -23,6 +29,38 @@ body {
     line-height: 150%;
 }
 
+:where(:not([hidden])) + :is(p, ul, ol, blockquote, pre, table, hr) {
+    margin-top: 16px;
+}
+
+:where(:not([hidden])) + :is(h1, h2, h3, h4, h5, h6) {
+    margin-top: 32px;
+}
+
+:is(ul, ol, blockquote) {
+    padding-left: 24px;
+}
+
+li > :is(ul, ol) {
+    margin-top: 8px;
+}
+
+pre {
+    overflow-x: auto;
+}
+
+table {
+    border-spacing: 0;
+}
+
+:is(th, td) {
+    padding: 4px 8px;
+}
+
+input[type="checkbox"] {
+    margin: 0 4px 0 0;
+}
+
 a {
     color: var(--slate-12);
     text-decoration: underline;
@@ -30,22 +68,12 @@ a {
     text-underline-offset: 2px;
 }
 
-h2,
-h3,
-h4,
-h5,
-h6 {
-    font-weight: 500;
-    font-size: 14px;
-    color: var(--slate-12);
-    margin: 2em 0 1em;
+:is(h2, h3, h4, h5, h6) {
+    font-size: inherit;
 }
 
 h1 {
-    margin: 0 0 1em;
-    font-weight: 500;
     font-size: 16px;
-    color: var(--slate-12);
 }
 
 img {
@@ -53,10 +81,15 @@ img {
     height: auto;
 }
 
+:is(h1, h2, h3, h4, h5, h6),
 strong,
 b {
     font-weight: 500;
     color: var(--slate-12);
+}
+
+form > div + :is(div, button) {
+    margin-top: 16px;
 }
 
 button,
