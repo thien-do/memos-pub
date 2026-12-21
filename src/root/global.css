@@ -1,6 +1,6 @@
-@import "@radix-ui/colors/slate.css";
+@import "@radix-ui/colors/mauve.css";
 @import "@radix-ui/colors/blue.css";
-@import "@radix-ui/colors/slate-dark.css" (prefers-color-scheme: dark);
+@import "@radix-ui/colors/mauve-dark.css" (prefers-color-scheme: dark);
 @import "@radix-ui/colors/blue-dark.css" (prefers-color-scheme: dark);
 
 :root {
@@ -20,16 +20,16 @@ body {
     margin: 0 auto;
     max-width: 60ch;
     padding: 36px 24px 48px;
-    background-color: var(--slate-1);
-    color: var(--slate-11);
-    font-size: 14px;
-    line-height: 150%;
+    background-color: var(--mauve-1);
+    color: var(--mauve-11);
+    font-size: 16px;
+    line-height: 24px;
 }
 
 a {
-    color: var(--slate-12);
+    color: var(--mauve-12);
     text-decoration: underline;
-    text-decoration-color: var(--slate-6);
+    text-decoration-color: var(--mauve-6);
     text-underline-offset: 2px;
 }
 
@@ -41,10 +41,22 @@ h5,
 h6,
 strong,
 b {
-    color: var(--slate-12);
+    color: var(--mauve-12);
 }
 
 img {
     max-width: 100%;
     height: auto;
+}
+
+em,
+i {
+    font-style: italic;
+}
+
+code,
+pre,
+kbd,
+samp {
+    font-family: var(--font-mono), monospace;
 }
