@@ -13,5 +13,9 @@ export async function MarkFile(props: {
   "use cache: remote";
   cacheLife("days");
 
-  return <>{renderMarkdownReact(props.document, { urlTransform: transformUrl })}</>;
+  return (
+    <div className="markdown">
+      {renderMarkdownReact(props.document, { urlTransform: transformUrl })}
+    </div>
+  );
 }
