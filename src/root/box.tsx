@@ -1,7 +1,7 @@
 import { Analytics } from "@vercel/analytics/next";
 import type { ReactElement, ReactNode } from "react";
 import { rootQuattro } from "./quattro/main";
-import { rootJetBrains } from "./jetbrains/main";
+import { rootMono } from "./mono/main";
 import "./global.css";
 
 export function RootBox(props: { children: ReactNode }): ReactElement {
@@ -9,7 +9,7 @@ export function RootBox(props: { children: ReactNode }): ReactElement {
 
   return (
     <html lang="en" className="dark">
-      <body className={`${rootQuattro.className} ${rootJetBrains.variable}`}>
+      <body className={`${rootQuattro.className} ${rootMono.variable}`}>
         {children}
         <Analytics />
       </body>
