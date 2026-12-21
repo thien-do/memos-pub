@@ -10,4 +10,4 @@
 
 ## Credits
 
-[iA Writer Quattro and Mono](https://github.com/iaolo/iA-Fonts) by [Information Architects](https://ia.net/).
+[Inter](https://rsms.me/inter/) by Rasmus Andersson and [JetBrains Mono](https://www.jetbrains.com/lp/mono/) by JetBrains.
