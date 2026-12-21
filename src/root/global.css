@@ -19,11 +19,15 @@
 body {
     margin: 0 auto;
     max-width: 60ch;
-    padding: 36px 24px 48px;
+    padding: 16px;
     background-color: var(--mauve-1);
     color: var(--mauve-11);
     font-size: 16px;
     line-height: 24px;
+}
+
+:not([hidden], script, template, style) + :is(h1, h2, h3, h4, h5, h6, p, ul, ol, li, blockquote, pre, table, hr) {
+    margin-top: 16px;
 }
 
 a {
