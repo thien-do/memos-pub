@@ -68,12 +68,14 @@ samp {
 }
 
 article {
-    > * + *,
-    :is(blockquote, li) > * + :not(img, input),
-    li + li,
-    /* Nested lists can follow plain text without a preceding element. */
-    li > :is(ul, ol) {
-        margin-top: 16px;
+    &,
+    blockquote,
+    ul,
+    ol,
+    li {
+        > * + * {
+            margin-top: 16px;
+        }
     }
 
     li > :is(ul, ol) {
@@ -87,7 +89,7 @@ article {
     ul > li {
         list-style-type: "-  ";
 
-        &:has(> input[type="checkbox"], > p > input[type="checkbox"]) {
+        &:has(> p > input[type="checkbox"]) {
             list-style-type: none;
         }
     }
