@@ -45,7 +45,11 @@ h5,
 h6,
 strong,
 b,
-li::marker {
+li::marker,
+:not(pre) > code,
+pre .th-keyword,
+pre .th-property,
+pre .th-string {
     color: var(--mauve-12);
     font-weight: 425;
 }
@@ -68,7 +72,6 @@ samp {
 }
 
 :not(pre) > code {
-    color: var(--mauve-12);
     overflow-wrap: anywhere;
 }
 
@@ -78,16 +81,6 @@ pre {
     overflow-x: auto;
     background-color: var(--mauve-2);
     tab-size: 2;
-
-    .th-keyword,
-    .th-property {
-        color: var(--mauve-12);
-        font-weight: 425;
-    }
-
-    .th-string {
-        color: var(--mauve-12);
-    }
 
     .th-comment {
         font-style: italic;
