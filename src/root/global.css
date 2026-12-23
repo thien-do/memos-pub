@@ -57,7 +57,7 @@ strong,
 b,
 li::marker {
     color: var(--mauve-12);
-    font-weight: 450;
+    font-weight: 425;
 }
 
 li {
