@@ -26,10 +26,14 @@ body {
     line-height: 24px;
 }
 
-article {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
+article > * + *,
+article blockquote > * + *,
+li + li,
+/* A nested list can follow bare text with no preceding element. */
+li > ul,
+li > ol,
+article li > * + :is(p, blockquote, pre, table, hr, h1, h2, h3, h4, h5, h6) {
+    margin-top: 16px;
 }
 
 a {
@@ -78,16 +82,6 @@ ul > li {
 ul > li:has(> input[type="checkbox"]:first-child),
 ul > li:has(> p:first-child > input[type="checkbox"]:first-child) {
     list-style-type: none;
-}
-
-li > p + p {
-    margin-top: 8px;
-}
-
-li + li,
-li > ul,
-li > ol {
-    margin-top: 16px;
 }
 
 li > ul,
