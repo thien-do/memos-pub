@@ -26,16 +26,6 @@ body {
     line-height: 24px;
 }
 
-article > * + *,
-article blockquote > * + *,
-li + li,
-/* A nested list can follow bare text with no preceding element. */
-li > ul,
-li > ol,
-article li > * + :is(p, blockquote, pre, table, hr, h1, h2, h3, h4, h5, h6) {
-    margin-top: 16px;
-}
-
 a {
     text-decoration: underline;
     text-decoration-color: var(--mauve-6);
@@ -55,27 +45,9 @@ h5,
 h6,
 strong,
 b,
-li::marker {
+article li::marker {
     color: var(--mauve-12);
     font-weight: 425;
-}
-
-li {
-    list-style-position: outside;
-}
-
-ul > li {
-    list-style-type: "-  ";
-}
-
-ul > li:has(> input[type="checkbox"]:first-child),
-ul > li:has(> p:first-child > input[type="checkbox"]:first-child) {
-    list-style-type: none;
-}
-
-li > ul,
-li > ol {
-    padding-left: 16px;
 }
 
 img {
@@ -83,17 +55,6 @@ img {
     height: auto;
 }
 
-blockquote {
-    border-left: 1px solid var(--mauve-6);
-    padding-left: 15px;
-}
-
-hr {
-    border: 0;
-    border-top: 1px solid var(--mauve-6);
-}
-
-blockquote,
 em,
 i {
     font-style: italic;
@@ -104,4 +65,41 @@ pre,
 kbd,
 samp {
     font-family: var(--font-mono), monospace;
+}
+
+article {
+    > * + *,
+    :is(blockquote, li) > * + :not(img, input),
+    li + li,
+    /* Nested lists can follow plain text without a preceding element. */
+    li > :is(ul, ol) {
+        margin-top: 16px;
+    }
+
+    li > :is(ul, ol) {
+        padding-left: 16px;
+    }
+
+    li {
+        list-style-position: outside;
+    }
+
+    ul > li {
+        list-style-type: "-  ";
+
+        &:has(> input[type="checkbox"], > p > input[type="checkbox"]) {
+            list-style-type: none;
+        }
+    }
+
+    blockquote {
+        border-left: 1px solid var(--mauve-6);
+        padding-left: 15px;
+        font-style: italic;
+    }
+
+    hr {
+        border: 0;
+        border-top: 1px solid var(--mauve-6);
+    }
 }
