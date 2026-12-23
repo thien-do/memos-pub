@@ -15,12 +15,7 @@ export async function MarkFile(props: {
 
   return (
     <article>
-      {renderMarkdownReact(props.document, {
-        urlTransform: transformUrl,
-        components: {
-          input: ({ checked }: { checked?: boolean }) => (checked ? "[x]" : "[ ]"),
-        },
-      })}
+      {renderMarkdownReact(props.document, { urlTransform: transformUrl })}
     </article>
   );
 }
