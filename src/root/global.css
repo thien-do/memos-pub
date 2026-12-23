@@ -72,8 +72,15 @@ b {
     color: var(--mauve-12);
 }
 
-li + li {
+li + li,
+li > ul,
+li > ol {
     margin-top: 16px;
+}
+
+li > ul,
+li > ol {
+    padding-left: 16px;
 }
 
 img {
