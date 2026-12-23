@@ -26,13 +26,13 @@ export function BlogDir(props: { dir: BlogTreeDir }): ReactElement {
     return <MarkFile document={mark.document} />;
 
   return (
-    <div>
+    <>
       {mark ? <MarkFile document={mark.document} /> : null}
       <ul>
         {entries.map((entry) => (
           <Row key={entry.name} entry={entry} />
         ))}
       </ul>
-    </div>
+    </>
   );
 }
