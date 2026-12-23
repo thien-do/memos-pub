@@ -84,8 +84,8 @@ img {
 }
 
 blockquote {
-    border-left: 2px solid var(--mauve-6);
-    padding-left: 14px;
+    border-left: 1px solid var(--mauve-6);
+    padding-left: 15px;
 }
 
 hr {
