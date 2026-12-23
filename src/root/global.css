@@ -48,17 +48,7 @@ h3,
 h4,
 h5,
 h6 {
-    position: relative;
     font-size: 14px;
-}
-
-:is(h2, h3, h4, h5, h6)::before {
-    content: "#" / "";
-    position: absolute;
-    top: 0;
-    right: calc(100% + 8px);
-    color: var(--mauve-9);
-    font-family: var(--font-mono), monospace;
 }
 
 h1,
