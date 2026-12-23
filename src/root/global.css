@@ -67,6 +67,33 @@ samp {
     font-family: var(--font-mono), monospace;
 }
 
+:not(pre) > code {
+    color: var(--mauve-12);
+    overflow-wrap: anywhere;
+}
+
+pre {
+    margin-inline: -16px;
+    padding: 16px;
+    overflow-x: auto;
+    background-color: var(--mauve-2);
+    tab-size: 2;
+
+    .th-keyword,
+    .th-property {
+        color: var(--mauve-12);
+        font-weight: 425;
+    }
+
+    .th-string {
+        color: var(--mauve-12);
+    }
+
+    .th-comment {
+        font-style: italic;
+    }
+}
+
 main,
 blockquote,
 ul,

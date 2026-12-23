@@ -11,6 +11,7 @@
   },
   "dependencies": {
     "@radix-ui/colors": "3.0.0",
+    "@tanstack/highlight": "1.2.12",
     "@tanstack/markdown": "1.2.3",
     "@vercel/analytics": "2.0.1",
     "@vercel/sdk": "1.28.79",

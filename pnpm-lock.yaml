@@ -11,6 +11,9 @@ importers:
       '@radix-ui/colors':
         specifier: 3.0.0
         version: 3.0.0
+      '@tanstack/highlight':
+        specifier: 1.2.12
+        version: 1.2.12
       '@tanstack/markdown':
         specifier: 1.2.3
         version: 1.2.3(react@19.3.1)
@@ -709,6 +712,10 @@ packages:
 
   '@swc/helpers@0.5.24':
     resolution: {integrity: sha512-6tcXo4kA8HgGO7AVmawB57RYi/piBPYVHVcO6dXjX+SZw8GoHmi262sp4v2Ha2kNP9Cx84qei27yT+fjS1lxgg==}
+
+  '@tanstack/highlight@1.2.12':
+    resolution: {integrity: sha512-5QTL7DhqmzcVFVZhQmdrZyywI2L6hy0MX/lU1BJJarDrs7lARJnmt10MkZ9qHiPri8FSiHOtfjRSGnHOd6xnpw==}
+    engines: {node: '>=18'}
 
   '@tanstack/markdown@1.2.3':
     resolution: {integrity: sha512-QtNTCKHcXl+A2IAP91Pz1dQOiERkXlcQ6w1U2mQu9CnZJZQVN2L7WloSH/kCym7Cpu9+kWuaz6JgJPdVVNj1Pg==}
@@ -1524,6 +1531,8 @@ snapshots:
   '@radix-ui/colors@3.0.0': {}
 
   '@swc/helpers@0.5.24': {}
+
+  '@tanstack/highlight@1.2.12': {}
 
   '@tanstack/markdown@1.2.3(react@19.3.1)':
     optionalDependencies:
