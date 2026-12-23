@@ -10,7 +10,7 @@ export function RootBox(props: { children: ReactNode }): ReactElement {
   return (
     <html lang="en" className="dark">
       <body className={`${rootInter.className} ${rootJetBrains.variable}`}>
-        {children}
+        <main>{children}</main>
         <Analytics />
       </body>
     </html>

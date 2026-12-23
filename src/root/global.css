@@ -19,26 +19,24 @@
 body {
     margin: 0 auto;
     max-width: 60ch;
-    padding: 16px;
+    padding: 32px;
     background-color: var(--mauve-1);
     color: var(--mauve-11);
-    font-size: 16px;
+    font-size: 14px;
     line-height: 24px;
 }
 
-article {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-}
-
 a {
-    color: var(--mauve-12);
     text-decoration: underline;
     text-decoration-color: var(--mauve-6);
     text-underline-offset: 2px;
 }
 
+h1 {
+    font-size: 16px;
+}
+
+a,
 h1,
 h2,
 h3,
@@ -46,8 +44,10 @@ h4,
 h5,
 h6,
 strong,
-b {
+b,
+li::marker {
     color: var(--mauve-12);
+    font-weight: 425;
 }
 
 img {
@@ -65,4 +65,37 @@ pre,
 kbd,
 samp {
     font-family: var(--font-mono), monospace;
+}
+
+main,
+blockquote,
+ul,
+ol,
+li {
+    > * + * {
+        margin-top: 16px;
+    }
+}
+
+li > :is(ul, ol) {
+    padding-left: 16px;
+}
+
+li {
+    list-style-position: outside;
+}
+
+ul > li {
+    list-style-type: "-  ";
+}
+
+blockquote {
+    border-left: 1px solid var(--mauve-6);
+    padding-left: 15px;
+    font-style: italic;
+}
+
+hr {
+    border: 0;
+    border-top: 1px solid var(--mauve-6);
 }
