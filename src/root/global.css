@@ -62,6 +62,27 @@ b {
     color: var(--mauve-12);
 }
 
+li {
+    list-style-position: outside;
+}
+
+li::marker {
+    color: var(--mauve-12);
+}
+
+ul > li {
+    list-style-type: "-  ";
+}
+
+ul > li:has(> input[type="checkbox"]:first-child),
+ul > li:has(> p:first-child > input[type="checkbox"]:first-child) {
+    list-style-type: none;
+}
+
+li > p + p {
+    margin-top: 8px;
+}
+
 li + li,
 li > ul,
 li > ol {
