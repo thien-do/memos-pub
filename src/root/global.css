@@ -114,7 +114,7 @@ ul > li {
 }
 
 blockquote {
-    padding: 0 20px;
+    padding-left: 18px;
     border-left: 2px solid var(--mauve-6);
     font-style: italic;
 }
