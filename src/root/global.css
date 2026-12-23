@@ -43,6 +43,7 @@ h3,
 h4,
 h5,
 h6,
+th,
 strong,
 b,
 li::marker,
@@ -122,4 +123,8 @@ blockquote {
 hr {
     border: 0;
     border-top: 1px solid var(--mauve-6);
+}
+
+table {
+    width: 100%;
 }
