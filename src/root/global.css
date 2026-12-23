@@ -45,7 +45,14 @@ h5,
 h6,
 strong,
 b,
-li::marker {
+li::marker,
+pre .th-keyword,
+pre .th-function,
+pre .th-type,
+pre .th-property,
+pre .th-selector,
+pre .th-tag,
+pre .th-command {
     color: var(--mauve-12);
     font-weight: 425;
 }
@@ -65,6 +72,23 @@ pre,
 kbd,
 samp {
     font-family: var(--font-mono), monospace;
+}
+
+:not(pre) > code {
+    overflow-wrap: anywhere;
+}
+
+pre {
+    padding: 16px 20px;
+    margin-inline: -20px;
+    border-radius: 2px;
+    overflow-x: auto;
+    background-color: var(--mauve-2);
+    tab-size: 2;
+
+    .th-comment {
+        font-style: italic;
+    }
 }
 
 main,
@@ -90,8 +114,8 @@ ul > li {
 }
 
 blockquote {
-    border-left: 1px solid var(--mauve-6);
-    padding-left: 15px;
+    padding-left: 18px;
+    border-left: 2px solid var(--mauve-6);
     font-style: italic;
 }
 
