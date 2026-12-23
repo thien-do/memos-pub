@@ -45,7 +45,7 @@ h5,
 h6,
 strong,
 b,
-article li::marker {
+li::marker {
     color: var(--mauve-12);
     font-weight: 425;
 }
@@ -67,41 +67,41 @@ samp {
     font-family: var(--font-mono), monospace;
 }
 
-article {
-    &,
-    blockquote,
-    ul,
-    ol,
-    li {
-        > * + * {
-            margin-top: 16px;
-        }
+main,
+article,
+section,
+blockquote,
+ul,
+ol,
+li {
+    > * + * {
+        margin-top: 16px;
     }
+}
 
-    li > :is(ul, ol) {
-        padding-left: 16px;
+li > :is(ul, ol) {
+    padding-left: 16px;
+}
+
+li {
+    list-style-position: outside;
+}
+
+ul > li {
+    list-style-type: "-  ";
+
+    &:has(> p > input[type="checkbox"]) {
+        list-style-type: none;
     }
+}
 
-    li {
-        list-style-position: outside;
-    }
+blockquote {
+    border-left: 1px solid var(--mauve-6);
+    padding-left: 15px;
+    font-style: italic;
+}
 
-    ul > li {
-        list-style-type: "-  ";
-
-        &:has(> p > input[type="checkbox"]) {
-            list-style-type: none;
-        }
-    }
-
-    blockquote {
-        border-left: 1px solid var(--mauve-6);
-        padding-left: 15px;
-        font-style: italic;
-    }
-
-    hr {
-        border: 0;
-        border-top: 1px solid var(--mauve-6);
-    }
+hr {
+    border: 0;
+    border-top: 1px solid var(--mauve-6);
 }
