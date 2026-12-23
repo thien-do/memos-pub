@@ -14,9 +14,8 @@ export function parseMark(text: string) {
 // Keep paragraph wrappers in every list item, regardless of blank lines.
 function makeListsLoose(blocks: BlockNode[]): void {
   for (const block of blocks) {
-    if (block.type === "list") block.loose = true;
-
-    if (block.type === "list" || block.type === "footnotes") {
+    if ("items" in block) {
+      if (block.type === "list") block.loose = true;
       for (const item of block.items) makeListsLoose(item.children);
     } else if (
       block.type === "blockquote" ||
