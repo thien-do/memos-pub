@@ -78,12 +78,8 @@ samp {
     overflow-wrap: anywhere;
 }
 
-pre,
-blockquote {
-    padding: 16px 20px;
-}
-
 pre {
+    padding: 16px 20px;
     margin-inline: -20px;
     border-radius: 2px;
     overflow-x: auto;
@@ -118,6 +114,7 @@ ul > li {
 }
 
 blockquote {
+    padding: 0 20px;
     border-left: 2px solid var(--mauve-6);
     font-style: italic;
 }
