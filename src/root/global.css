@@ -46,10 +46,13 @@ h6,
 strong,
 b,
 li::marker,
-:not(pre) > code,
 pre .th-keyword,
+pre .th-function,
+pre .th-type,
 pre .th-property,
-pre .th-string {
+pre .th-selector,
+pre .th-tag,
+pre .th-command {
     color: var(--mauve-12);
     font-weight: 425;
 }
