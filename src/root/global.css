@@ -83,6 +83,16 @@ img {
     height: auto;
 }
 
+blockquote {
+    border-left: 2px solid var(--mauve-6);
+    padding-left: 14px;
+}
+
+hr {
+    border: 0;
+    border-top: 1px solid var(--mauve-6);
+}
+
 blockquote,
 em,
 i {
