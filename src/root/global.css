@@ -39,17 +39,20 @@ a {
     text-underline-offset: 2px;
 }
 
-h1,
+h1 {
+    font-size: 16px;
+}
+
 h2,
 h3,
 h4,
 h5,
 h6 {
     position: relative;
-    font-size: 16px;
+    font-size: 14px;
 }
 
-:is(h1, h2, h3, h4, h5, h6)::before {
+:is(h2, h3, h4, h5, h6)::before {
     content: "#" / "";
     position: absolute;
     top: 0;
@@ -67,6 +70,10 @@ h6,
 strong,
 b {
     color: var(--mauve-12);
+}
+
+li + li {
+    margin-top: 16px;
 }
 
 img {
