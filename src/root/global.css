@@ -89,10 +89,6 @@ li {
 
 ul > li {
     list-style-type: "-  ";
-
-    &:has(> p > input[type="checkbox"]) {
-        list-style-type: none;
-    }
 }
 
 blockquote {
